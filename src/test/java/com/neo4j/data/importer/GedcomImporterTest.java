@@ -161,15 +161,11 @@ class GedcomImporterTest {
         try (Driver driver = GraphDatabase.driver(neo4j.boltURI())) {
             loadGedcom(driver, "SSMARR.ged");
 
-            var relationships = driver
-                    .executableQuery(
-                            """
+            var relationships = driver.executableQuery("""
                             MATCH (i: Person)-[r:SPOUSE_OF]->(j: Person)
                             WHERE i.gender = j.gender
                             RETURN i, r, j
-                            """)
-                    .execute(Collectors.toList())
-                    .stream()
+                            """).execute(Collectors.toList()).stream()
                     .map(GedcomImporterTest::asRelationships)
                     .toList();
 
@@ -184,15 +180,11 @@ class GedcomImporterTest {
         try (Driver driver = GraphDatabase.driver(neo4j.boltURI())) {
             loadGedcom(driver, "REMARR.ged");
 
-            var relationships = driver
-                    .executableQuery(
-                            """
+            var relationships = driver.executableQuery("""
                             MATCH (i: Person)-[r:SPOUSE_OF]-(j: Person)
                             MATCH (i)-[:SPOUSE_OF]-(k: Person)
                             WHERE id(j) <> id(k)
-                            RETURN i, r, j""")
-                    .execute(Collectors.toList())
-                    .stream()
+                            RETURN i, r, j""").execute(Collectors.toList()).stream()
                     .map(GedcomImporterTest::asRelationships)
                     .toList();
 
@@ -210,17 +202,13 @@ class GedcomImporterTest {
         try (Driver driver = GraphDatabase.driver(neo4j.boltURI())) {
             loadGedcom(driver, "HeredisPreferredName.ged");
 
-            var preferredFirstNames = driver
-                    .executableQuery(
-                            """
+            var preferredFirstNames = driver.executableQuery("""
                             MATCH (p:Person {
                                 first_names: ["Canan", "Jane", "Françoise"],
                                 last_names: ["Doe"]
                             })
                             RETURN p.preferred_first_name AS name
-                            """)
-                    .execute(Collectors.toList())
-                    .stream()
+                            """).execute(Collectors.toList()).stream()
                     .map(record -> record.get("name").asString())
                     .toList();
 
@@ -233,16 +221,12 @@ class GedcomImporterTest {
         try (Driver driver = GraphDatabase.driver(neo4j.boltURI())) {
             loadGedcom(driver, "DetailedMarriageDivorceInfo.ged");
 
-            var marriages = driver
-                    .executableQuery(
-                            """
+            var marriages = driver.executableQuery("""
                             MATCH (john:Person {first_names: ["John"], last_names: ["DOE"]}),
                                   (jane:Person {first_names: ["Jane"], last_names: ["DOE"]}),
                                   (john)-[r:MARRIED_TO]->(jane)
                             RETURN r
-                            """)
-                    .execute(Collectors.toList())
-                    .stream()
+                            """).execute(Collectors.toList()).stream()
                     .map(record -> record.get("r").asRelationship().asMap())
                     .toList();
 
@@ -266,16 +250,12 @@ class GedcomImporterTest {
         try (Driver driver = GraphDatabase.driver(neo4j.boltURI())) {
             loadGedcom(driver, "DetailedMarriageDivorceInfo.ged");
 
-            var divorces = driver
-                    .executableQuery(
-                            """
+            var divorces = driver.executableQuery("""
                             MATCH (john:Person {first_names: ["John"], last_names: ["DOE"]}),
                                   (jane:Person {first_names: ["Jane"], last_names: ["DOE"]}),
                                   (john)-[r:DIVORCED]->(jane)
                             RETURN r
-                            """)
-                    .execute(Collectors.toList())
-                    .stream()
+                            """).execute(Collectors.toList()).stream()
                     .map(record -> record.get("r").asRelationship().asMap())
                     .toList();
 

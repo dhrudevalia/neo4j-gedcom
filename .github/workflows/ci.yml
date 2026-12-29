@@ -38,13 +38,19 @@ jobs:
           - "5.23.0"
           - "5.24.2"
           - "5.25.1"
+          - "5.26.16"
+        java_version: [ "17" ]
+        include:
+          # calver releases of Neo4j require Java 21
+          - neo4j_version: "2026.11.0"
+            java_version: "21"
     steps:
     - uses: actions/checkout@v5
-    - name: Set up JDK 17
+    - name: Set up JDK ${{ matrix.java_version }}
       uses: actions/setup-java@v5
       with:
-        java-version: '17'
+        java-version: ${{ matrix.java_version }}
         distribution: 'temurin'
         cache: maven
     - name: Build with Maven
-      run: mvn --quiet --batch-mode verify
+      run: mvn --quiet --batch-mode verify -Dneo4j.version=${{ matrix.neo4j_version }} -Djava.version=${{ matrix.java_version }}

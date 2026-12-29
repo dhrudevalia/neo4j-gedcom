@@ -12,7 +12,7 @@ Proceed to https://github.com/neo4j-contrib/neo4j-gedcom/packages/ and grab the 
 
 ### Prerequisites
 
- - [JDK 17](https://adoptium.net/temurin/releases/?version=17)
+ - [JDK 21](https://adoptium.net/temurin/releases/?version=21)
  - [Apache Maven](https://maven.apache.org/download.cgi)
 
 ### Steps
