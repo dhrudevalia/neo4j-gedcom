@@ -3,6 +3,7 @@ package com.neo4j.data.importer.extractors;
 import com.joestelmach.natty.Parser;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -74,7 +75,21 @@ class DefaultPersonExtractor implements PersonExtractor {
             putIfPresent(result, normalizedType + "_last_name", name.getSurname());
         }
 
+        var nicknames = nicknames(person);
+        if (!nicknames.isEmpty()) {
+            result.put("nicknames", nicknames);
+        }
+
         return result;
+    }
+
+    private static List<String> nicknames(Person person) {
+        var seen = new HashSet<String>();
+        return PersonNames.extract(person, Name::getNickname)
+                .map(nickname -> PersonNames.unquote(nickname).trim())
+                .filter(nickname -> !nickname.isEmpty())
+                .filter(nickname -> seen.add(nickname.toLowerCase(Locale.ROOT)))
+                .toList();
     }
 
     private static void putIfPresent(Map<String, Object> map, String key, String value) {

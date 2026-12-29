@@ -306,6 +306,28 @@ class GedcomImporterTest {
         }
     }
 
+    @Test
+    void parses_nicknames() {
+        try (Driver driver = GraphDatabase.driver(neo4j.boltURI())) {
+            loadGedcom(driver, "Nicknames.ged");
+
+            var nicknames = driver
+                    .executableQuery("MATCH (p:Person) RETURN p.id AS id, p.nicknames AS nicknames")
+                    .execute(Collectors.toList())
+                    .stream()
+                    .collect(Collectors.toMap(
+                            record -> record.get("id").asString(),
+                            record -> record.get("nicknames").asList(Value::asString, List.of())));
+
+            assertThat(nicknames)
+                    .containsExactlyInAnyOrderEntriesOf(Map.of(
+                            "I1", List.of("Pip"),
+                            "I2", List.of("Dot"),
+                            "I3", List.of("Bramble"),
+                            "I4", List.of()));
+        }
+    }
+
     private static FamilyRelation familyRel(Person person1, String relType, Person person2) {
         return new FamilyRelation(relType, person1, person2);
     }

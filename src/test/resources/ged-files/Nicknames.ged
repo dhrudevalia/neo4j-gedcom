@@ -1,0 +1,28 @@
+0 HEAD
+1 SOUR Gramps
+2 VERS AIO64-5.2.3-r1-aa03f5a
+2 NAME Gramps
+0 @I1@ INDI
+1 NAME Philippa /Quillfeather/
+2 NICK Pip
+1 NAME Philippa /Marrowby/
+2 TYPE married
+1 SEX F
+0 @I2@ INDI
+1 NAME Dorothea /Thistlewood/
+1 NAME Dorothea /Fennimore/
+2 TYPE married
+2 NICK "Dot"
+1 SEX F
+0 @I3@ INDI
+1 NAME Barnaby /Oakhollow/
+2 TYPE birth
+2 NICK Bramble
+1 NAME Barney /Oakhollow/
+2 NICK bramble
+1 SEX M
+0 @I4@ INDI
+1 NAME Ottilie /Vantablum/
+2 NICK
+1 SEX F
+0 TRLR
